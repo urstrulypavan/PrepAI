@@ -48,7 +48,7 @@ const Login = () => {
 
                 setError("");
 
-                navigate("/me");
+                navigate("/upload");
             }
         } catch (error) {
             console.log(error)
