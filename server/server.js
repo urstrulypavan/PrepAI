@@ -1,12 +1,16 @@
+import dotenv from "dotenv";
+
 import express from "express";
 import cors from "cors";
-import authRoutes from "./routes/authRoutes.js";
-import uploadRoutes from "./routes/uploadRoutes.js";
-import dotenv from "dotenv";
+
 import connectDB from "./config/db.js";
 
-dotenv.config();
+import authRoutes from "./routes/authRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
 
+
+dotenv.config();
+console.log("Gemini key:", process.env.GEMINI_API_KEY?.slice(0, 8));
 const app = express()
 
 app.use(

@@ -1,4 +1,5 @@
 import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf.mjs";
+import { analyzeResume } from "../services/geminiService.js";
 
 const uploadResume = async (req, res, next) => {
     try {
@@ -39,9 +40,11 @@ const uploadResume = async (req, res, next) => {
             resumeText += text + "\n";
         }
 
+        const analysis = await analyzeResume(resumeText, jobDescription);
+
         return res.json({
             success: true,
-            text: resumeText, jobDescription
+            text: analysis,
         });
 
     } catch (error) {
