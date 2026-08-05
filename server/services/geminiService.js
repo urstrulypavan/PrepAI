@@ -1,46 +1,41 @@
 import "dotenv/config";
 import { GoogleGenAI } from "@google/genai";
+import buildResumeAnalysisPrompt from "../prompts/resumeAnalysisPrompt.js";
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
 });
 
 async function analyzeResume(resumeText, jobDescription) {
-    const prompt = `Analyze the following resume against the given job description.
+    try {
+        const prompt = buildResumeAnalysisPrompt(
+            resumeText,
+            jobDescription
+        );
 
-Return ONLY valid JSON.
+        const response = await ai.models.generateContent({
+            model: process.env.GEMINI_MODEL,
+            contents: prompt,
+        });
 
-{
-  "atsScore": 0,
-  "summary": "",
-  "matchedSkills": [],
-  "missingSkills": [],
-  "strengths": [],
-  "weaknesses": [],
-  "recommendations": [],
-  "interviewQuestions": []
+        if (!response.text) {
+            throw new Error("Gemini returned an empty response.");
+        }
+
+        const cleaned = response.text
+            .replace(/```json/gi, "")
+            .replace(/```/g, "")
+            .trim();
+
+        const analysis = JSON.parse(cleaned);
+
+        return analysis;
+
+    } catch (error) {
+        console.error("Gemini Analysis Error:", error);
+
+        throw new Error("Failed to analyze resume.");
+    }
 }
 
-Resume: ${resumeText},
-
-Job Description: ${jobDescription},
-...
-                `;
-    
-    const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-    });
-const text = response.text;
-
-const cleaned = text
-    .replace(/```json/g, "")
-    .replace(/```/g, "")
-    .trim();
-
-const analysis = JSON.parse(cleaned);
-
-    return analysis;
-}
-
-export { analyzeResume }
+export { analyzeResume };
