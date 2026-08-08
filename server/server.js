@@ -7,6 +7,7 @@ import connectDB from "./config/db.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
+import questionRoutes from "./routes/questionRoutes.js";
 
 
 dotenv.config();
@@ -24,6 +25,8 @@ app.use(express.json())
 app.use("/api/auth", authRoutes)
 
 app.use("/api/upload", uploadRoutes) 
+
+app.use("/api/questions", questionRoutes)
 
 await connectDB();
 

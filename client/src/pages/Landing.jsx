@@ -13,7 +13,6 @@ export default function Landing() {
     const [analysis, setAnalysis] = useState(null);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-    // Go back to the correct home state
     const handleHome = () => {
         setAnalysis(null);
         setIsAnalyzing(false);
@@ -23,7 +22,6 @@ export default function Landing() {
         setShowWorkspace(!!token);
     };
 
-    // Logout
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -33,14 +31,18 @@ export default function Landing() {
         setShowWorkspace(false);
     };
 
-    // Show workspace
     const handleTry = () => {
+        setShowWorkspace(true);
+    };
+
+    const handleNewAnalysis = () => {
+        setAnalysis(null);
+        setIsAnalyzing(false);
         setShowWorkspace(true);
     };
 
     /*
      * LOGGED OUT
-     * Show landing page
      */
     if (!showWorkspace) {
         return (
@@ -90,7 +92,12 @@ export default function Landing() {
                 />
 
                 <main className="mx-auto max-w-6xl px-6">
-                    <Results analysis={analysis} />
+
+                    <Results
+                        analysis={analysis}
+                        onNewAnalysis={handleNewAnalysis}
+                    />
+
                 </main>
 
             </div>
@@ -109,10 +116,12 @@ export default function Landing() {
             />
 
             <main className="mx-auto max-w-6xl px-6">
+
                 <UploadBox
                     onAnalysis={setAnalysis}
                     onAnalyzing={setIsAnalyzing}
                 />
+
             </main>
 
         </div>

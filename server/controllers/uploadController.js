@@ -45,6 +45,8 @@ const uploadResume = async (req, res, next) => {
         return res.json({
             success: true,
             text: analysis,
+            resumeText,
+            jobDescription,
         });
 
     } catch (error) {
