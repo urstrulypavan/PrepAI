@@ -2,7 +2,7 @@ import axios from "axios";
 import { useState } from "react";
 import { Paperclip, FileText } from "lucide-react";
 
-const UploadBox = ({ onAnalysis }) => {
+const UploadBox = ({ onAnalysis, onAnalyzing }) => {
     const [file, setFile] = useState(null);
     const [jobDescription, setJobDescription] = useState("");
 
@@ -42,6 +42,8 @@ const UploadBox = ({ onAnalysis }) => {
 
         const token = localStorage.getItem("token");
 
+        onAnalyzing(true);
+
         try {
             const response = await axios.post(
                 "http://localhost:5000/api/upload/",
@@ -56,6 +58,7 @@ const UploadBox = ({ onAnalysis }) => {
             console.log(response.data);
 
             onAnalysis(response.data);
+            onAnalyzing(false);
 
         } catch (error) {
             console.log(error);

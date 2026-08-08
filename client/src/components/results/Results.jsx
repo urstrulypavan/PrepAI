@@ -1,10 +1,16 @@
+import ScoreCards from "./ScoreCards";
+
+
 const Results = ({ analysis }) => {
 
     return (
-
-        <pre>
-            {JSON.stringify(analysis, null, 2)}
-        </pre>
+        <>
+            <ScoreCards
+                matchScore={analysis.text.matchScore}
+                matchLevel={analysis.text.matchLevel}
+                atsScore={analysis.text.atsScore}
+            />
+        </>
 
     );
 

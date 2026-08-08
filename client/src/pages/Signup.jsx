@@ -46,6 +46,9 @@ const Signup = () => {
             );
 
             if (response.data.success) {
+                localStorage.setItem("token", response.data.token);
+                localStorage.setItem("user", JSON.stringify(response.data.user));
+
                 setForm({
                     username: "",
                     email: "",
@@ -55,7 +58,7 @@ const Signup = () => {
 
                 setError("");
 
-                navigate("/upload");
+                navigate("/");
             }
         }
         catch (error) {
