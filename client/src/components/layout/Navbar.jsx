@@ -1,24 +1,22 @@
 import logo from "../../assets/Golden_Sun.png";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-const Navbar = ({ onLogout }) => {
-    const navigate = useNavigate();
+const Navbar = ({ onLogout, onHome }) => {
     const token = localStorage.getItem("token");
 
-    const handleLogout = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-
-        onLogout();
-        navigate("/");
+    const handleHome = () => {
+        if (onHome) {
+            onHome();
+        }
     };
 
     return (
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
             {/* Brand */}
             <Link
                 to="/"
+                onClick={handleHome}
                 className="flex items-center gap-3"
             >
                 <img
@@ -27,7 +25,7 @@ const Navbar = ({ onLogout }) => {
                     alt="PrepAI logo"
                 />
 
-                <h1 className="text-2xl font-bold text-amber-400">
+                <h1 className="text-3xl font-bold text-amber-500">
                     PrepAI
                 </h1>
             </Link>
@@ -39,22 +37,55 @@ const Navbar = ({ onLogout }) => {
                     <>
                         <Link
                             to="/login"
-                            className="rounded-full px-4 py-2 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+                            className="
+                                relative
+                                top-4
+                                rounded-full
+                                bg-zinc-950
+                                px-7
+                                py-3
+                                text-sm
+                                font-medium
+                                text-white
+                                shadow-sm
+                                transition
+                                hover:bg-zinc-800
+                            "
                         >
                             Login
                         </Link>
 
                         <Link
                             to="/signup"
-                            className="rounded-full bg-lime-600 px-5 py-2 font-medium text-black transition hover:bg-lime-500"
+                            className="
+                                rounded-full
+                                bg-lime-600
+                                px-5
+                                py-2.5
+                                font-medium
+                                text-black
+                                transition
+                                hover:bg-lime-500
+                            "
                         >
                             Sign Up
                         </Link>
                     </>
                 ) : (
                     <button
-                        onClick={handleLogout}
-                        className="rounded-full px-5 py-2 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+                        onClick={onLogout}
+                        className="
+                            rounded-full
+                            bg-zinc-950
+                            px-7
+                            py-3
+                            text-sm
+                            font-medium
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-zinc-800
+                        "
                     >
                         Logout
                     </button>

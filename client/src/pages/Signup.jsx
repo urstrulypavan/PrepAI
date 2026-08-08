@@ -1,3 +1,4 @@
+import logo from "../assets/Golden_Sun.png";
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from "react-router-dom";
@@ -74,9 +75,14 @@ const Signup = () => {
 
 
     return (
-        <div className='min-h-screen relative flex flex-col justify-center items-center bg-slate-950 text-white'>
+        <div className='min-h-screen relative flex flex-col justify-center items-center bg-white text-zinc-950'>
+            <img
+                className="h-10 w-10"
+                src={logo}
+                alt="PrepAI logo"
+            />
             <Link to="/">
-                <h1 className="text-3xl font-bold py-5">
+                <h1 className="text-3xl font-bold text-amber-500 mb-8">
                     PrepAI
                 </h1>
             </Link>
@@ -85,25 +91,38 @@ const Signup = () => {
                     onSubmit={handleSubmit}>
                     <input type="text" name="username" placeholder='Username' autoComplete="username" required
                         value={form.username}
-                        onChange={handleChange} />
+                        onChange={handleChange}
+                        className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none transition focus:border-lime-600 focus:bg-white"
+                    />
 
                     <input type="email" name="email" placeholder='E-mail address' autoComplete="email" required
                         value={form.email}
-                        onChange={handleChange} />
+                        onChange={handleChange}
+                        className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none transition focus:border-lime-600 focus:bg-white"
+                    />
 
                     <input type="password" name="password" placeholder='Password' autoComplete="current-password" required
                         value={form.password}
-                        onChange={handleChange} />
+                        onChange={handleChange}
+                        className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none transition focus:border-lime-600 focus:bg-white"
+                    />
 
                     <input type="password" name="confirmPassword" placeholder='Confirm password' autoComplete="current-password" required
                         value={form.confirmPassword}
-                        onChange={handleChange} />
+                        onChange={handleChange}
+                        className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm outline-none transition focus:border-lime-600 focus:bg-white"
+                    />
 
                     {error && (
                         <p className="text-red-500">{error}</p>
                     )}
 
-                    <button disabled={loading}>{loading ? "Creating account..." : "Sign Up"}</button>
+                    <button
+                        disabled={loading}
+                        className="mt-2 rounded-xl bg-zinc-950 py-3 font-medium text-white transition hover:bg-zinc-800 disabled:opacity-50"
+                    >
+                        {loading ? "Creating account..." : "Sign Up"}
+                    </button>
                 </form>
 
             </div>
